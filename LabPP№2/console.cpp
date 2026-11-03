@@ -61,7 +61,7 @@ namespace {
 			<< "  0 — без задержек;\n"
 			<< "  1 — медленное чтение: 80 мс на задачу;\n"
 			<< "  2 — медленный первый поток: 200 мс на вычисление;\n"
-			<< "  3 — медленная запись: 150 мс на порцию.\n";
+			<< "  3 — медленная запись: 80 мс на порцию.\n";
 		auto scenario = static_cast<std::size_t>(settings.scenario);
 		if (!readNumber("Режим (0–3)", 0, 3, scenario)) {
 			return false;
@@ -71,7 +71,7 @@ namespace {
 	}
 
 	void printSummary(const Settings& settings, const RunSummary& summary) {
-		std::cout << "\n================ Итоги расчёта ================\n"
+		std::cout << "\n<- Итоги расчёта ->\n"
 			<< "  Поток |      Задач |     Порций\n"
 			<< "--------+------------+-----------\n";
 		std::size_t total = 0;

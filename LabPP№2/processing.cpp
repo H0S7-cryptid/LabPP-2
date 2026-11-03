@@ -35,23 +35,24 @@ namespace {
 		return true;
 	}
 
-	void flushBuffer(SharedState& state, std::size_t worker,
-		std::vector<Result>& buffer, Statistics& statistics) {
+	void flushBuffer(SharedState& state, std::size_t worker, std::vector<Result>& buffer, Statistics& statistics) {
 		if (buffer.empty() || state.stopped.load()) {
 			return;
 		}
 		printEvent(state.started, worker, "Ожидание записи порции из "
 			+ std::to_string(buffer.size()) + " результатов.");
+		
 		{
 			std::lock_guard<std::mutex> lock(state.outputMutex);
 			printEvent(state.started, worker, "Запись порции в общий файл.");
 			if (state.settings.scenario == 3) {
 				// Медленная запись занимает общий выходной файл.
-				std::this_thread::sleep_for(std::chrono::milliseconds(150));
+				std::this_thread::sleep_for(std::chrono::milliseconds(80));
 			}
 			writeResults(state.files, buffer, worker);
 			printEvent(state.started, worker, "Порция записана: " + std::to_string(buffer.size()) + '.');
 		}
+		
 		++statistics.batches;
 		buffer.clear();
 	}
